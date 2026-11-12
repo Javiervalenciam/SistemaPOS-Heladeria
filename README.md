@@ -1,207 +1,192 @@
 <div align="center">
 
-  <img src="https://img.shields.io/badge/Electron-29.x-47848F?logo=electron&logoColor=white" alt="Electron">
-  <img src="https://img.shields.io/badge/JavaScript-ES6-F7DF1E?logo=javascript&logoColor=black" alt="JavaScript">
-  <img src="https://img.shields.io/badge/Chart.js-4.4-FF6384?logo=chartdotjs&logoColor=white" alt="Chart.js">
-  <img src="https://img.shields.io/badge/IndexedDB-Dexie.js-3.2-4A90D9" alt="Dexie.js">
-  <img src="https://img.shields.io/badge/Plataforma-Windows-blue?logo=windows&logoColor=white" alt="Windows">
-  <img src="https://img.shields.io/badge/Licencia-ISC-green" alt="License">
-
-  <br>
+  <img src="https://img.shields.io/badge/versi%C3%B3n-2.0.0-b8425a" alt="Versión 2.0.0">
+  <img src="https://img.shields.io/badge/Electron-29-47848F?logo=electron&logoColor=white" alt="Electron 29">
+  <img src="https://img.shields.io/badge/IndexedDB-Dexie%203-4A90D9" alt="Dexie 3">
+  <img src="https://img.shields.io/badge/Chart.js-4-FF6384?logo=chartdotjs&logoColor=white" alt="Chart.js 4">
+  <img src="https://img.shields.io/badge/Offline-100%25-4e8c7c" alt="100% offline">
 
   <h1>🍦 Heladería Tropical POS</h1>
 
   <p>
-    <strong>Sistema de Punto de Venta moderno y completo para heladerías</strong>
-    <br>
-    Gestión de inventario, facturación, reportes y más — todo offline, todo local.
+    <strong>Punto de venta de escritorio para heladerías</strong><br>
+    Ventas, comandas, caja, inventario y reportes. Todo local, sin internet y en pesos colombianos.
   </p>
 
-  <br>
-
-  <a href="#-caracteristicas">Características</a> •
-  <a href="#-capturas">Capturas</a> •
-  <a href="#-tecnologias">Tecnologías</a> •
-  <a href="#-instalacion">Instalación</a> •
-  <a href="#-uso">Uso</a> •
-  <a href="#-estructura">Estructura</a> •
-  <a href="#-construir">Build</a>
-
-  <br>
-  <br>
-
-  <img src="https://via.placeholder.com/800x450/21808d/ffffff?text=Heladeria+Tropical+POS" alt="Preview" width="700">
-
 </div>
 
 ---
 
-## ✨ Características
+## ✨ Qué incluye
 
-| Módulo | Descripción |
-|--------|-------------|
-| **📊 Dashboard** | Resumen diario con ventas, facturas, productos y alertas de stock |
-| **📦 Inventario** | CRUD completo con búsqueda y filtrado por categorías |
-| **🧾 Facturación** | Sistema de ventas con cálculo automático de IVA y vuelto |
-| **📋 Historial** | Todas las facturas con búsqueda, filtro por fecha y paginación |
-| **📈 Reportes** | Gráficos de ventas semanales, top productos y rentabilidad |
-| **⚙️ Configuración** | Datos de empresa, IVA configurable, alertas de stock |
-| **💾 Respaldo** | Exportación e importación de datos en JSON |
+| Módulo | Para qué sirve |
+|---|---|
+| **Vender** | Catálogo por categorías, búsqueda por nombre/código, ticket con cantidades y cobro en efectivo, tarjeta o transferencia |
+| **Comandas** | Envío a cocina/barra de los ítems nuevos, tablero con estados pendiente → lista → entregada e historial |
+| **Resumen** | Ventas del día, tickets, ticket promedio, efectivo esperado, últimas ventas y alertas de stock |
+| **Caja** | Apertura con base, ingresos, retiros, arqueo y cierre del turno con diferencia |
+| **Inventario** | Productos, costos, precios, stock mínimo, ajustes de stock y activación/desactivación |
+| **Ventas** | Historial filtrable, detalle de cada ticket, anulación y exportación CSV |
+| **Reportes** | Ventas por día, ranking de productos, categorías, margen y utilidad del periodo |
+| **Impresión** | Tickets de 58/80 mm, comandas, copias, encabezado/pie y vista previa |
+| **Ajustes** | Datos de la empresa, IVA, stock mínimo, respaldo/importación y reinicio |
 
-### Puntos destacados
+### Puntos clave
 
-- Sin conexión a internet — 100% offline con IndexedDB
-- Descuento automático de stock al vender
-- Interfaz responsive y accesible
-- Colores pastel con temática de heladería
-- Animaciones CSS y transiciones suaves
-- Productos de ejemplo pre-cargados (paletas, helados, malteadas, sundaes)
-
----
-
-## 📸 Capturas
-
-| Dashboard | Inventario | Facturación |
-|:---:|:---:|:---:|
-| <img src="https://via.placeholder.com/250x160/252f3d/ffffff?text=Dashboard" width="250"> | <img src="https://via.placeholder.com/250x160/252f3d/ffffff?text=Inventario" width="250"> | <img src="https://via.placeholder.com/250x160/252f3d/ffffff?text=Facturacion" width="250"> |
-| **Reportes** | **Historial** | **Configuración** |
-| <img src="https://via.placeholder.com/250x160/252f3d/ffffff?text=Reportes" width="250"> | <img src="https://via.placeholder.com/250x160/252f3d/ffffff?text=Historial" width="250"> | <img src="https://via.placeholder.com/250x160/252f3d/ffffff?text=Configuracion" width="250"> |
-
-> 💡 *Reemplaza las imágenes de placeholder con capturas reales de tu aplicación.*
+- **100 % offline**: IndexedDB con Dexie; fuentes, Chart.js y Dexie viajan dentro de la app.
+- **Ventas atómicas**: descuento de stock, detalle, movimiento de inventario y sesión de caja en una sola transacción.
+- **Caja real**: no se puede cobrar sin una sesión de caja abierta; el cierre calcula el efectivo esperado.
+- **Comandas sin precios**: se envía solo lo pendiente, con número, hora, ítems y cantidades.
+- **Respaldos versionados**: JSON completo + exportación CSV de ventas, con diálogo nativo para elegir dónde guardar.
+- **Diseño pastel 2026**: Fraunces + Instrument Sans + JetBrains Mono, animaciones suaves y modo responsive con cajón lateral.
 
 ---
 
-## 🛠 Tecnologías
+## ⌨️ Atajos
 
-<div align="center">
-
-| Frontend | Backend | Base de Datos | Librerías |
-|:--------:|:-------:|:-------------:|:---------:|
-| HTML5 | Electron 29 | IndexedDB | Dexie.js 3.2 |
-| CSS3 | — | — | Chart.js 4.4 |
-| JavaScript ES6 | — | — | Toastify-js |
-
-</div>
-
-### Stack detallado
-
-- **[Electron](https://www.electronjs.org/)** — Framework de escritorio multiplataforma
-- **[Dexie.js](https://dexie.org/)** — Wrapper para IndexedDB con API simple y potente
-- **[Chart.js](https://www.chartjs.org/)** — Gráficos interactivos para reportes
-- **[Toastify-js](https://apvarun.github.io/toastify-js/)** — Notificaciones modernas
-- **[electron-builder](https://www.electron.build/)** — Empaquetado para distribución
+| Tecla | Acción |
+|---|---|
+| `F2` | Enfocar la búsqueda de productos |
+| `F4` | Vaciar el ticket actual |
+| `F8` | Enviar comanda a cocina |
+| `F9` | Enfocar el efectivo recibido |
+| `F12` | Cobrar la venta |
+| `Esc` | Cerrar modal, limpiar la búsqueda o cerrar el cajón lateral |
+| `?` | Abrir la ayuda de atajos |
 
 ---
 
-## 🚀 Instalación
+## 🖨️ Impresión de tickets y comandas
 
-### Requisitos
+La versión 2.0 usa la **impresión del sistema**: al imprimir, Electron abre su diálogo y allí se elige la impresora térmica, el papel y las copias. El ancho se configura en `58 mm` u `80 mm` y la app genera una hoja dedicada (`#print-area`) con el formato correcto.
 
-- [Node.js](https://nodejs.org/) >= 18.x
-- npm o yarn
+En **Impresión** puedes:
 
-### Pasos
+- Elegir impresora y tipo (tickets, comandas o ambas).
+- Configurar ancho de papel, copias, encabezado y pie.
+- Activar la impresión automática del ticket al cobrar o de la comanda al agregar productos.
+- Ver una vista previa real y usar **Imprimir prueba**.
+
+### Esquema para conectar una impresora térmica
+
+La capa `app/js/printer.js` expone `window.Printer` con:
+
+- `listPrinters()`
+- `printTicket(invoice, details?)`
+- `printCommand(order)`
+- `printTest(kind, overrides?)`
+- `ticketHTML(...)`, `commandHTML(...)`, `status()` y `settings()`
+
+Hoy todo se resuelve con `window.print()`. Si más adelante se agrega un backend local ESC/POS, basta con exponer desde `preload.js`:
+
+```js
+window.desktop.print = {
+  listPrinters(),
+  ticket({ invoice, details, paper, copies }),
+  command({ order, paper, copies }),
+  test({ kind, paper, copies })
+};
+```
+
+`Printer` detecta ese puente automáticamente y lo usa sin cambiar la interfaz. Esta versión **no** envía comandos ESC/POS directamente ni abre puertos.
+
+---
+
+## 💾 Datos, respaldo y modo portátil
+
+- La base se llama `HeladeriaTropicalDB` y vive en IndexedDB.
+- En modo portátil, los datos se guardan en `HeladeriaPOS-datos/` junto al ejecutable.
+- En desarrollo se usa la carpeta de datos de Electron (`appData/HeladeriaTropicalPOS`).
+- **Respaldo**: Ajustes → *Exportar respaldo* genera un JSON completo (productos, ventas, detalles, caja, comandas, configuración).
+- **Importar**: reemplaza la base con el contenido de un respaldo válido.
+- **CSV**: Ventas → *Exportar CSV* (desde/hasta, método de pago, estado y búsqueda).
+
+> Guarda el respaldo fuera del equipo. La importación es destructiva: reemplaza los datos actuales.
+
+---
+
+## 🛠️ Tecnologías
+
+| Capa | Herramienta |
+|---|---|
+| Escritorio | Electron 29 con `contextIsolation`, `sandbox` y sin `nodeIntegration` |
+| Interfaz | HTML, CSS y JavaScript sin frameworks |
+| Datos | IndexedDB + Dexie 3 (esquema v3, migración desde v1) |
+| Gráficos | Chart.js 4 (empaquetado localmente) |
+| Tipografías | Fraunces (display), Instrument Sans (UI) y JetBrains Mono (cifras) |
+| Empaquetado | electron-builder, objetivo portable x64 |
+
+### Seguridad
+
+- CSP estricta: `script-src 'self'`, sin CDNs ni `eval`.
+- Navegación externa bloqueada; solo se permite la app local.
+- Permisos de sesión denegados por defecto.
+- Guardado de archivos por IPC con diálogo nativo, sin exponer `fs` al renderer.
+- Instancia única para evitar dos cajas escribiendo a la vez.
+
+---
+
+## 📁 Estructura
+
+```text
+SistemaPOS-Heladeria/
+├── app/
+│   ├── index.html          # Vistas, modales y sprite de iconos
+│   ├── style.css           # Sistema visual, responsive e impresión
+│   ├── js/
+│   │   ├── db.js           # Esquema, migraciones, ventas, caja, reportes
+│   │   ├── printer.js      # Capa de impresión y plantillas
+│   │   └── app.js          # Controlador de la interfaz
+│   └── vendor/             # Dexie, Chart.js y fuentes locales
+├── main.js                 # Proceso principal de Electron
+├── preload.js              # Puente seguro window.desktop
+├── package.json            # Scripts y configuración de build
+├── manual-heladeria-pos.md # Manual para el cajero
+└── README.md
+```
+
+---
+
+## 🚀 Desarrollo
+
+Requisitos: Node.js 18 o superior y Windows para el portable.
 
 ```bash
-# Clona el repositorio
-git clone https://github.com/tu-usuario/heladeria-tropical-pos.git
-cd heladeria-tropical-pos
-
-# Instala dependencias
 npm install
-
-# Ejecuta en modo desarrollo
-npm start
+npm start          # Abre la app con Electron
+npm run build      # Genera el portable en dist/
 ```
 
-### Ejecutar sin Electron (solo web)
+El ejecutable se publica como `dist/HeladeriaTropicalPOS-2.0.0-portable.exe`.
 
-Abre el archivo `app/index.html` directamente en tu navegador. La aplicación funciona igual sin Electron, solo se pierde la ventana nativa.
+### Migración desde la versión 1
 
----
+Al abrir una base v1, la app:
 
-## 📖 Uso
+1. Agrega `active`, `cost`, `minStock` y `createdAt` a los productos.
+2. Completa categoría y costo de los detalles históricos.
+3. Calcula `itemsCount`, `costTotal` y `profit` de las ventas antiguas.
+4. Crea una sesión de caja abierta para no bloquear a los usuarios existentes.
+5. Normaliza los códigos de producto en mayúsculas.
 
-### Dashboard
-Al iniciar ves el resumen del día: ventas acumuladas, número de facturas, total de productos y alertas de stock bajo.
-
-### Inventario
-- **Agregar**: Botón `+ Agregar Producto` → formulario con código, nombre, categoría, precio, stock
-- **Editar**: Click en ícono de lápiz en cada tarjeta
-- **Eliminar**: Click en ícono de papelera (con confirmación)
-- **Buscar/Filtrar**: Barra de búsqueda + filtro por categoría
-
-### Facturación
-1. Click en `Nueva Factura`
-2. Busca productos por código desde el panel derecho
-3. Agrega items a la factura actual
-4. Ingresa el monto pagado — el vuelto se calcula automáticamente
-5. Click `Completar Venta` → el stock se descuenta automáticamente
-
-### Reportes
-- Ventas de los últimos 7 días (gráfico de barras)
-- Top 5 productos más vendidos (gráfico de dona)
-- Análisis de rentabilidad
-
-### Configuración
-- Datos de la empresa (nombre, dirección, teléfono, email)
-- Porcentaje de IVA (defecto: 19%)
-- Stock mínimo para alertas
-- Exportar / Importar datos (JSON)
-- Limpiar todos los datos
+Los usuarios nuevos arrancan con la caja cerrada y 19 productos de ejemplo.
 
 ---
 
-## 📁 Estructura del proyecto
+## 🧪 Estado de validación
 
-```
-heladeria-tropical-pos/
-├── app/                        # Aplicación web
-│   ├── index.html              # Interfaz principal
-│   ├── style.css               # Estilos completos
-│   └── app.js                  # Lógica de la aplicación
-├── dist/                       # Build de distribución
-│   └── win-unpacked/           # Versión portable para Windows
-├── main.js                     # Entry point de Electron
-├── package.json                # Configuración y dependencias
-├── manual-heladeria-pos.md     # Manual de usuario detallado
-└── README.md                   # Este archivo
-```
-
----
-
-## 📦 Construir para distribución
-
-```bash
-# Genera el ejecutable portable para Windows
-npm run build
-```
-
-El instalable se generará en `dist/` como un archivo `.exe` portable listo para distribuir.
-
----
-
-## 🤝 Contribuir
-
-Las contribuciones son bienvenidas. Por favor:
-
-1. Haz fork del proyecto
-2. Crea una rama para tu feature (`git checkout -b feature/nueva-funcionalidad`)
-3. Commit tus cambios (`git commit -m 'feat: agrega nueva funcionalidad'`)
-4. Push a la rama (`git push origin feature/nueva-funcionalidad`)
-5. Abre un Pull Request
-
----
-
-## 📄 Licencia
-
-Distribuido bajo licencia ISC. Ver `LICENSE` para más información.
+- Prueba funcional en Electron: apertura de caja, venta, cambio, stock, reportes, recibo y modales.
+- Prueba visual a 1366×768 y 1920×1080: sin desbordes horizontales ni errores de consola.
+- Migración v1 → v2/v3 verificada con una base histórica.
+- Comandas: envío, estados, historial y comanda impresa.
+- Impresión: ticket 80 mm, comanda 58 mm, 2 copias y persistencia de ajustes.
+- Ejecutable portable generado y abierto correctamente en Windows, con ícono propio.
 
 ---
 
 <div align="center">
 
-**Heladería Tropical POS** — *Cúcuta, Norte de Santander*  
+**Heladería Tropical POS** — Cúcuta, Norte de Santander  
 <sub>Hecho con 🍨 para heladerías colombianas</sub>
 
 </div>

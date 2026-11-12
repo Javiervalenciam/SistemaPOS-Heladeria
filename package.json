@@ -1,24 +1,44 @@
 {
-  "name": "mi-app-portable",
-  "version": "1.0.0",
-  "description": "Punto de Venta Heladeria",
+  "name": "heladeria-tropical-pos",
+  "version": "2.0.0",
+  "description": "Punto de venta de escritorio para heladerías: ventas, comandas, caja, inventario, reportes e impresión, 100% offline.",
   "main": "main.js",
+  "author": "Heladería Tropical",
+  "license": "ISC",
   "scripts": {
     "start": "electron .",
-    "build": "electron-builder"
+    "build": "electron-builder --win portable"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "devDependencies": {
     "electron": "^29.1.5",
-    "electron-builder": "^24.13.3"
+    "electron-builder": "^26.0.12"
   },
   "build": {
-    "appId": "com.tuempresa.mipos",
+    "appId": "com.heladeriatropical.pos",
     "productName": "Heladeria Tropical POS",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
     "win": {
-      "target": "portable"
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "HeladeriaTropicalPOS-${version}-portable.exe"
     }
   }
 }

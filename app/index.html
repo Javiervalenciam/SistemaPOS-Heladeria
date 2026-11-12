@@ -1,349 +1,1210 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-color-scheme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Heladería Tropical - Sistema POS</title>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Lato:wght@300;400;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Toastify -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
-    <!-- App Styles -->
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Heladería Tropical · Punto de venta</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<button id="hamburger-btn" class="hamburger-btn" aria-label="Abrir menú" aria-expanded="false">
-    <svg class="hamburger-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-    <svg class="close-icon hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-</button>
-    <div class="app-container">
-        <!-- Sidebar Navigation -->
-        <nav class="sidebar">
-            <div class="sidebar-header">
-                <h2>🍦 Heladería Tropical</h2>
-            </div>
-            <ul class="sidebar-menu" id="sidebar-menu">
-                <li><a href="#dashboard" class="nav-link active" data-section="dashboard">📊 Dashboard</a></li>
-                <li><a href="#inventory" class="nav-link" data-section="inventory">📦 Inventario</a></li>
-                <li><a href="#sales" class="nav-link" data-section="sales">🧾 Facturación</a></li>
-                <li><a href="#invoice-history" class="nav-link" data-section="invoice-history">📋 Historial de Facturas</a></li>
-                <li><a href="#reports" class="nav-link" data-section="reports">📈 Reportes</a></li>
-                <li><a href="#settings" class="nav-link" data-section="settings">⚙️ Configuración</a></li>
-            </ul>
-        </nav>
+  <!-- Sprite de iconos -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true">
+    <defs>
+      <symbol id="i-cone" viewBox="0 0 24 24">
+        <path d="M7 10.5c0-2 1.4-3.5 3.2-3.5.6-1.6 1.8-2.5 3.1-2.5 1.7 0 3 1.2 3.4 3 1.3.3 2.3 1.5 2.3 2.9 0 1.6-1.3 2.9-2.9 3H9.7A2.7 2.7 0 0 1 7 10.5Z" fill="currentColor" stroke="none"/>
+        <path d="m8.8 13.5 3.1 7.2 3.3-7.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M9.6 15.6h4.8M10.4 17.8h3.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-register" viewBox="0 0 24 24">
+        <path d="M5 9.5h14v9H5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M8 9.5V7a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2.5M8 13h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        <path d="M3.5 18.5h17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24">
+        <rect x="4" y="4" width="6.5" height="6.5" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      </symbol>
+      <symbol id="i-cash" viewBox="0 0 24 24">
+        <rect x="3" y="6" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <path d="M6.5 9v6M17.5 9v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-box" viewBox="0 0 24 24">
+        <path d="m12 3.8 7.5 3.8v8.8L12 20.2l-7.5-3.8V7.6L12 3.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="m4.5 7.6 7.5 3.9 7.5-3.9M12 11.5v8.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-receipt" viewBox="0 0 24 24">
+        <path d="M6 3.5h12v17l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3-2 1.3v-17Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M9 8h6M9 11.5h6M9 15h3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24">
+        <path d="M4 20V4M4 20h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        <path d="M8 16v-4M12 16V8M16 16v-6M20 16v-2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24">
+        <path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h8M16 17h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        <circle cx="16" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <circle cx="10" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <circle cx="14" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="m16 16 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24">
+        <path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24">
+        <path d="M4.5 7h15M9 7V4.8h6V7M7 7l.8 12.2h8.4L17 7M10 10.5v5.5M14 10.5v5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24">
+        <path d="M4 20h4.5L19 9.5a2.1 2.1 0 0 0-3-3L5.5 17 4 20Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="m14.5 8 2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      </symbol>
+      <symbol id="i-print" viewBox="0 0 24 24">
+        <path d="M7 8V4h10v4M7 17H4V9.5h16V17h-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <rect x="7" y="14" width="10" height="6.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <path d="M17 11.5h.01" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-printer-settings" viewBox="0 0 24 24">
+        <path d="M6.5 9V4.5h9V9M6.5 16.5H4V9.5h14v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <rect x="6.5" y="13.5" width="9" height="6.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <path d="M8.8 16.5h4.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="19" cy="5.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M19 1.9v1.1M19 8v1.1M15.4 5.5h1.1M21.5 5.5h1.1M16.5 3l.8.8M20.7 7.2l.8.8M21.5 3l-.8.8M17.3 7.2l-.8.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-command" viewBox="0 0 24 24">
+        <path d="M7.5 5H5.5v15h13V5h-2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M9 5V3.5h6V5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M8.5 9h7M8.5 12.5h7M8.5 16h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m5 12.5 4.5 4.5L19 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24">
+        <path d="M12 4 3.5 19h17L12 4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M12 9v4.5M12 16.5h.01" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24">
+        <path d="M19 12H5m5-5-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24">
+        <path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-keyboard" viewBox="0 0 24 24">
+        <rect x="3" y="6" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <path d="M6.5 10h.01M9.5 10h.01M12.5 10h.01M15.5 10h.01M18 10h.01M7 13.5h.01M10 13.5h.01M13 13.5h.01M16 13.5h1.5M8 16.5h8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M12 4v10m0 0 4-4m-4 4-4-4M5 18.5h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24">
+        <path d="M12 15V5m0 0 4 4m-4-4L8 9M5 18.5h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24">
+        <rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <path d="M8 10V7.5a4 4 0 0 1 8 0V10M12 14v2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24">
+        <path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <circle cx="12" cy="12" r="2.7" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      </symbol>
+      <symbol id="i-tag" viewBox="0 0 24 24">
+        <path d="M4 11.2V5.5A1.5 1.5 0 0 1 5.5 4h5.7c.4 0 .8.2 1.1.5l7.2 7.2a1.5 1.5 0 0 1 0 2.1l-4.7 4.7a1.5 1.5 0 0 1-2.1 0L4.5 12.3a1.5 1.5 0 0 1-.5-1.1Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <circle cx="8.4" cy="8.4" r="1.3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      </symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24">
+        <path d="M4.5 12a7.5 7.5 0 0 1 12.7-5.4L20 9M19.5 12a7.5 7.5 0 0 1-12.7 5.4L4 15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M20 4v5h-5M4 20v-5h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
 
-        <!-- Main Content Area -->
-        <main class="main-content">
-            <!-- Dashboard Section -->
-            <section id="dashboard" class="section active" aria-labelledby="dashboard-title">
-                <div class="section-header">
-                    <div class="section-title-container"></div>
-                    <h1 id="dashboard-title">Dashboard</h1>
-                    <p>Resumen de actividad de hoy</p>
-                </div>
+  <div class="app-shell" id="app-shell">
+    <!-- Navegación -->
+    <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon icon--brand"><use href="#i-cone"></use></svg>
+        </span>
+        <span class="brand-text">
+          <strong>Heladería Tropical</strong>
+          <small>Punto de venta</small>
+        </span>
+      </div>
 
-                <div class="dashboard-stats">
-                    <div class="stat-card" aria-label="Ventas del día">
-                        <div class="stat-icon">💰</div>
-                        <div class="stat-info">
-                            <h3 id="daily-sales">$0</h3>
-                            <p>Ventas del día</p>
-                        </div>
-                    </div>
-                    <div class="stat-card" aria-label="Facturas hoy">
-                        <div class="stat-icon">📝</div>
-                        <div class="stat-info">
-                            <h3 id="daily-invoices">0</h3>
-                            <p>Facturas hoy</p>
-                        </div>
-                    </div>
-                    <div class="stat-card" aria-label="Productos en inventario">
-                        <div class="stat-icon">📦</div>
-                        <div class="stat-info">
-                            <h3 id="total-products">0</h3>
-                            <p>Productos en inventario</p>
-                        </div>
-                    </div>
-                    <div class="stat-card" aria-label="Stock bajo">
-                        <div class="stat-icon">⚠️</div>
-                        <div class="stat-info">
-                            <h3 id="low-stock">0</h3>
-                            <p>Stock bajo</p>
-                        </div>
-                    </div>
-                </div>
+      <nav class="nav">
+        <p class="nav-label">Operación</p>
+        <a class="nav-item is-active" href="#vender" data-view="vender">
+          <svg class="icon"><use href="#i-register"></use></svg><span>Vender</span>
+        </a>
+        <a class="nav-item" href="#comandas" data-view="comandas">
+          <svg class="icon"><use href="#i-command"></use></svg><span>Comandas</span>
+          <span class="nav-badge" id="nav-command-count" hidden>0</span>
+        </a>
+        <a class="nav-item" href="#resumen" data-view="resumen">
+          <svg class="icon"><use href="#i-grid"></use></svg><span>Resumen</span>
+        </a>
+        <a class="nav-item" href="#caja" data-view="caja">
+          <svg class="icon"><use href="#i-cash"></use></svg><span>Caja</span>
+        </a>
 
-                <div class="dashboard-content">
-                    <div class="recent-sales" aria-label="Últimas ventas">
-                        <h3>Últimas Ventas</h3>
-                        <div id="recent-sales-list" class="sales-list"></div>
-                    </div>
+        <p class="nav-label">Gestión</p>
+        <a class="nav-item" href="#inventario" data-view="inventario">
+          <svg class="icon"><use href="#i-box"></use></svg><span>Inventario</span>
+        </a>
+        <a class="nav-item" href="#ventas" data-view="ventas">
+          <svg class="icon"><use href="#i-receipt"></use></svg><span>Ventas</span>
+        </a>
+        <a class="nav-item" href="#reportes" data-view="reportes">
+          <svg class="icon"><use href="#i-chart"></use></svg><span>Reportes</span>
+        </a>
 
-                    <div class="low-stock-alert" aria-label="Productos con stock bajo">
-                        <h3>Productos con Stock Bajo</h3>
-                        <div id="low-stock-list" class="stock-list"></div>
-                    </div>
-                </div>
-            </section>
+        <p class="nav-label">Sistema</p>
+        <a class="nav-item" href="#impresion" data-view="impresion">
+          <svg class="icon"><use href="#i-printer-settings"></use></svg><span>Impresión</span>
+        </a>
+        <a class="nav-item" href="#ajustes" data-view="ajustes">
+          <svg class="icon"><use href="#i-sliders"></use></svg><span>Ajustes</span>
+        </a>
+      </nav>
 
-            <!-- Inventory Section -->
-            <section id="inventory" class="section" aria-labelledby="inventory-title">
-                <div class="section-header">
-                    <div class="section-title-container"></div>
-                    <h1 id="inventory-title">Gestión de Inventario</h1>
-                    <button class="btn btn--primary" id="add-product-btn" type="button">➕ Agregar Producto</button>
-                </div>
+      <div class="sidebar-foot">
+        <button class="sidebar-cash" id="sidebar-cash" type="button" data-go="caja">
+          <span class="eyebrow">Caja</span>
+          <strong id="sidebar-cash-state">Abierta</strong>
+          <span id="sidebar-cash-expected">$0 en efectivo</span>
+        </button>
+        <p class="sidebar-version">v2.0 · Edición 2026 · Sin internet</p>
+      </div>
+    </aside>
 
-                <div class="inventory-controls">
-                    <div class="search-container">
-                        <input type="text" id="product-search" class="form-control" placeholder="Buscar por código o nombre..." aria-label="Buscar producto">
-                    </div>
-                    <div class="filter-container">
-                        <select id="category-filter" class="form-control" aria-label="Filtrar por categoría">
-                            <option value="">Todas las categorías</option>
-                        </select>
-                    </div>
-                </div>
+    <div class="sidebar-scrim" id="sidebar-scrim" hidden></div>
 
-                <div class="inventory-grid" id="inventory-grid" aria-live="polite"></div>
-            </section>
-
-            <!-- Sales Section -->
-            <section id="sales" class="section" aria-labelledby="sales-title">
-                <div class="section-header">
-                    <div class="section-title-container"></div>
-                    <h1 id="sales-title">Facturación</h1>
-                    <button class="btn btn--primary" id="new-invoice-btn" type="button">🧾 Nueva Factura</button>
-                </div>
-
-                <div class="sales-content">
-                    <div class="current-invoice" aria-label="Factura actual">
-                        <h3>Factura Actual</h3>
-                        <div id="current-invoice-items" class="invoice-items"></div>
-                        <div class="invoice-summary">
-                            <div class="summary-line">
-                                <span>Subtotal:</span>
-                                <span id="invoice-subtotal">$0</span>
-                            </div>
-                            <div class="summary-line">
-                                <span>IVA (<span id="tax-rate-label">0</span>%):</span>
-                                <span id="invoice-tax">$0</span>
-                            </div>
-                            <div class="summary-line total">
-                                <span>Total:</span>
-                                <span id="invoice-total">$0</span>
-                            </div>
-                        </div>
-                        <div class="payment-calculator">
-                            <div class="form-group">
-                                <label for="payment-amount">Pago recibido:</label>
-                                <input type="number" id="payment-amount" class="form-control" placeholder="0" min="0" step="100" aria-describedby="change-amount">
-                            </div>
-                            <div class="change-amount">
-                                <span>Cambio:</span>
-                                <span id="change-amount">$0</span>
-                            </div>
-                            <button class="btn btn--primary btn--full-width" id="complete-sale-btn" type="button">Completar Venta</button>
-                        </div>
-                    </div>
-
-                    <div class="product-selector" aria-label="Selector de productos">
-                        <h3>Seleccionar Productos</h3>
-                        <div class="product-search">
-                            <input type="text" id="sales-product-search" class="form-control" placeholder="Buscar producto por código..." aria-label="Buscar producto para venta">
-                        </div>
-                        <div class="product-grid" id="sales-product-grid"></div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Invoice History Section -->
-            <section id="invoice-history" class="section" aria-labelledby="invoice-history-title">
-                <div class="section-header">
-                    <div class="section-title-container"></div>
-                    <h1 id="invoice-history-title">Historial de Facturas</h1>
-                    <div class="invoice-stats">
-                        <span id="total-invoices-count">0 facturas</span>
-                    </div>
-                </div>
-
-                <div class="invoice-history-content">
-                    <div class="invoice-filters">
-                        <input type="date" id="date-filter" class="form-control" placeholder="Filtrar por fecha">
-                        <input type="text" id="invoice-search" class="form-control" placeholder="Buscar por número de factura...">
-                    </div>
-                    <div class="invoice-history-grid" id="invoice-history-grid"></div>
-                    <div class="pagination-controls" id="pagination-controls">
-                        <button class="btn btn--secondary" id="prev-page">← Anterior</button>
-                        <span id="page-info">Página 1 de 1</span>
-                        <button class="btn btn--secondary" id="next-page">Siguiente →</button>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Reports Section -->
-            <section id="reports" class="section" aria-labelledby="reports-title">
-                <div class="section-header">
-                    <div class="section-title-container"></div>
-                    <h1 id="reports-title">Reportes</h1>
-                </div>
-
-                <div class="reports-grid">
-                    <div class="report-card" aria-label="Ventas por día">
-                        <h3>Ventas Últimos 7 Días</h3>
-                        <div class="chart-container">
-                            <canvas id="daily-sales-chart"></canvas>
-                        </div>
-                    </div>
-
-                    <div class="report-card" aria-label="Productos más vendidos">
-                        <h3>Top 5 Productos</h3>
-                        <div class="chart-container">
-                            <canvas id="top-products-chart"></canvas>
-                        </div>
-                    </div>
-
-                    <div class="report-card" aria-label="Análisis de rentabilidad">
-                        <h3>Análisis de Rentabilidad</h3>
-                        <div id="profitability-analysis" class="profitability-analysis"></div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Settings Section -->
-            <section id="settings" class="section" aria-labelledby="settings-title">
-                <div class="section-header">
-                    <div class="section-title-container"></div>
-                    <h1 id="settings-title">Configuración</h1>
-                </div>
-
-                <div class="settings-content">
-                    <div class="settings-card" aria-label="Información de la empresa">
-                        <h3>Información de la Empresa</h3>
-                        <div class="form-group">
-                            <label for="company-name">Nombre de la empresa:</label>
-                            <input type="text" id="company-name" class="form-control">
-                        </div>
-                        <div class="form-group">
-                            <label for="company-address">Dirección:</label>
-                            <input type="text" id="company-address" class="form-control">
-                        </div>
-                        <div class="form-group">
-                            <label for="company-phone">Teléfono:</label>
-                            <input type="tel" id="company-phone" class="form-control">
-                        </div>
-                        <div class="form-group">
-                            <label for="company-email">Email:</label>
-                            <input type="email" id="company-email" class="form-control">
-                        </div>
-                        <button class="btn btn--primary" id="save-company-info" type="button">Guardar Información</button>
-                    </div>
-
-                    <div class="settings-card" aria-label="Configuración de impuestos">
-                        <h3>Configuración de Impuestos</h3>
-                        <div class="form-group">
-                            <label for="tax-rate">Porcentaje de IVA:</label>
-                            <input type="number" id="tax-rate" class="form-control" min="0" max="100" step="0.1">
-                        </div>
-                        <div class="form-group">
-                            <label for="stock-minimum">Stock mínimo de alerta:</label>
-                            <input type="number" id="stock-minimum" class="form-control" min="0" step="1">
-                        </div>
-                        <button class="btn btn--primary" id="save-tax-settings" type="button">Guardar Configuración</button>
-                    </div>
-
-                    <div class="settings-card" aria-label="Respaldo de datos">
-                        <h3>Respaldo de Datos</h3>
-                        <div class="backup-actions">
-                            <button class="btn btn--secondary" id="export-data" type="button">📥 Exportar Datos</button>
-                            <button class="btn btn--secondary" id="import-data" type="button">📤 Importar Datos</button>
-                            <input type="file" id="import-file" accept=".json" style="display: none;">
-                        </div>
-                        <div class="backup-reminder" id="backup-reminder">
-                            <p>Último respaldo: <span id="last-backup-date">Nunca</span></p>
-                        </div>
-                        <button class="btn btn--outline" id="clear-data" type="button">🗑️ Limpiar Todos los Datos</button>
-                    </div>
-                </div>
-            </section>
-        </main>
-    </div>
-
-    <!-- Modal for Adding/Editing Products -->
-    <div id="product-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="product-modal-title">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2 id="product-modal-title">Agregar Producto</h2>
-                <button class="modal-close" id="product-modal-close" type="button" aria-label="Cerrar">×</button>
-            </div>
-            <div class="modal-body">
-                <form id="product-form">
-                    <div class="form-group">
-                        <label for="product-code">Código del producto:</label>
-                        <input type="text" id="product-code" class="form-control" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="product-name">Nombre del producto:</label>
-                        <input type="text" id="product-name" class="form-control" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="product-category">Categoría:</label>
-                        <select id="product-category" class="form-control" required>
-                            <option value="">Seleccionar categoría</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="product-price">Precio:</label>
-                        <input type="number" id="product-price" class="form-control" min="0" step="100" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="product-stock">Stock inicial:</label>
-                        <input type="number" id="product-stock" class="form-control" min="0" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="product-description">Descripción:</label>
-                        <textarea id="product-description" class="form-control" rows="3"></textarea>
-                    </div>
-                </form>
-            </div>
-            <div class="modal-footer">
-                <button class="btn btn--secondary" id="product-modal-cancel" type="button">Cancelar</button>
-                <button class="btn btn--primary" id="product-modal-save" type="button">Guardar</button>
-            </div>
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidebar">
+            <svg class="icon"><use href="#i-menu"></use></svg>
+          </button>
+          <div class="topbar-titles">
+            <h1 id="view-title">Vender</h1>
+            <p id="view-subtitle">F2 busca · F12 cobra</p>
+          </div>
         </div>
-    </div>
-
-    <!-- Modal for Viewing Invoice -->
-    <div id="invoice-view-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="invoice-view-modal-title">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2 id="invoice-view-modal-title">Factura</h2>
-                <button class="modal-close" id="invoice-view-modal-close" type="button" aria-label="Cerrar">×</button>
-            </div>
-            <div class="modal-body">
-                <div id="invoice-view-content" class="invoice-printable">
-                    <!-- Invoice content will be inserted here -->
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button class="btn btn--secondary" id="invoice-print-btn" type="button">🖨️ Imprimir</button>
-                <button class="btn btn--primary" id="invoice-view-close" type="button">Cerrar</button>
-            </div>
+        <div class="topbar-right">
+          <button class="session-chip is-open" id="session-chip" type="button" data-go="caja" title="Ir a Caja">
+            <span class="session-dot" aria-hidden="true"></span>
+            <span id="session-chip-text">Caja abierta</span>
+          </button>
+          <div class="clock" aria-label="Hora actual">
+            <strong id="clock-time">--:--</strong>
+            <span id="clock-date"></span>
+          </div>
+          <button class="icon-btn" id="help-btn" type="button" aria-label="Ver atajos de teclado" title="Atajos de teclado">
+            <svg class="icon"><use href="#i-keyboard"></use></svg>
+          </button>
         </div>
-    </div>
+      </header>
 
-    <!-- Loading Overlay -->
-    <div id="loading-overlay" class="loading-overlay" role="status" aria-live="polite">
-        <div class="loading-spinner"></div>
-        <p>Cargando...</p>
-    </div>
+      <main class="views" id="views">
+        <!-- VENDER -->
+        <section class="view is-active" id="view-vender" data-view="vender" aria-label="Vender">
+          <div class="pos">
+            <div class="catalog">
+              <div class="catalog-toolbar">
+                <label class="search" for="pos-search">
+                  <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+                  <input id="pos-search" type="search" placeholder="Buscar por nombre, categoría o código…" autocomplete="off" spellcheck="false">
+                  <kbd class="kbd">F2</kbd>
+                </label>
+              </div>
+              <div class="category-row" id="pos-categories" role="group" aria-label="Filtrar por categoría"></div>
+              <div class="product-grid" id="pos-grid" aria-live="polite"></div>
+            </div>
 
-    <!-- Scripts -->
-    <script src="https://unpkg.com/dexie@3.2.4/dist/dexie.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-    <script src="app.js"></script>
+            <aside class="ticket-panel" aria-label="Ticket de venta">
+              <div class="ticket">
+                <div class="ticket-tear" aria-hidden="true"></div>
+                <div class="ticket-top">
+                  <div>
+                    <p class="eyebrow">Venta en curso</p>
+                    <h2 class="ticket-title">Ticket</h2>
+                  </div>
+                  <button class="btn btn--ghost btn--sm" id="clear-ticket" type="button" title="Vaciar ticket (F4)">
+                    <svg class="icon icon--sm"><use href="#i-trash"></use></svg> Limpiar
+                  </button>
+                </div>
+
+                <div class="ticket-tools">
+                  <button class="btn btn--command btn--sm" id="send-command-btn" type="button" title="Enviar los ítems nuevos a cocina o barra (F8)">
+                    <svg class="icon icon--sm"><use href="#i-command"></use></svg>
+                    <span>Comanda</span>
+                    <span class="ticket-tools-count" id="command-pending-count">0</span>
+                  </button>
+                  <span class="ticket-tools-hint" id="command-last-hint">Cocina / barra</span>
+                </div>
+
+                <div class="ticket-notice" id="ticket-session-notice" hidden>
+                  <svg class="icon"><use href="#i-lock"></use></svg>
+                  <span>Caja cerrada. Ábrela para poder cobrar.</span>
+                  <button class="btn btn--dark btn--sm" id="ticket-open-cash" type="button">Abrir caja</button>
+                </div>
+
+                <div class="ticket-lines" id="ticket-lines" aria-live="polite"></div>
+
+                <div class="ticket-summary">
+                  <div class="sum-row"><span>Subtotal</span><span id="sum-subtotal">$0</span></div>
+                  <div class="sum-row" id="sum-discount-row" hidden>
+                    <span>Descuento <button class="link-btn" id="remove-discount" type="button">quitar</button></span>
+                    <span id="sum-discount">−$0</span>
+                  </div>
+                  <div class="sum-row"><span>IVA <span id="sum-tax-rate">0%</span></span><span id="sum-tax">$0</span></div>
+                  <div class="sum-row sum-row--total"><span>Total</span><span id="sum-total">$0</span></div>
+                </div>
+
+                <div class="ticket-payment">
+                  <div class="payment-label-row">
+                    <span class="field-label">Método de pago</span>
+                    <button class="link-btn" id="discount-btn" type="button">Agregar descuento</button>
+                  </div>
+                  <div class="segmented" id="payment-methods" role="group" aria-label="Método de pago">
+                    <button class="seg-btn is-active" type="button" data-method="efectivo">Efectivo</button>
+                    <button class="seg-btn" type="button" data-method="tarjeta">Tarjeta</button>
+                    <button class="seg-btn" type="button" data-method="transferencia">Transferencia</button>
+                  </div>
+
+                  <div class="cash-area" id="cash-area">
+                    <div class="cash-chips" id="cash-chips"></div>
+                    <label class="cash-input" for="cash-received">
+                      <span class="cash-currency">$</span>
+                      <input id="cash-received" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="Efectivo recibido">
+                      <button class="link-btn" id="exact-cash" type="button">Exacto</button>
+                    </label>
+                    <div class="change-row"><span>Cambio</span><strong id="change-due">$0</strong></div>
+                  </div>
+
+                  <button class="btn btn--charge" id="charge-btn" type="button">
+                    <span id="charge-label">Cobrar</span>
+                    <kbd class="kbd kbd--light">F12</kbd>
+                  </button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- COMANDAS -->
+        <section class="view" id="view-comandas" data-view="comandas" aria-label="Comandas">
+          <div class="stat-grid command-stats">
+            <article class="stat stat--lavender">
+              <p class="stat-label">Pendientes</p>
+              <strong class="stat-value" id="cmd-stat-pending">0</strong>
+              <p class="stat-foot">En espera de cocina</p>
+            </article>
+            <article class="stat stat--mango">
+              <p class="stat-label">Listas</p>
+              <strong class="stat-value" id="cmd-stat-ready">0</strong>
+              <p class="stat-foot">Para entregar en mesa</p>
+            </article>
+            <article class="stat stat--mint">
+              <p class="stat-label">Entregadas hoy</p>
+              <strong class="stat-value" id="cmd-stat-delivered">0</strong>
+              <p class="stat-foot">Turno actual</p>
+            </article>
+            <article class="stat stat--paper">
+              <p class="stat-label">Última comanda</p>
+              <strong class="stat-value stat-value--sm" id="cmd-stat-last">—</strong>
+              <p class="stat-foot" id="cmd-stat-last-foot">Aún no se han enviado comandas</p>
+            </article>
+          </div>
+
+          <div class="toolbar command-toolbar">
+            <div class="segmented segmented--filters" id="command-filter" role="group" aria-label="Filtrar comandas">
+              <button class="seg-btn is-active" type="button" data-order-filter="active">Activas</button>
+              <button class="seg-btn" type="button" data-order-filter="pending">Pendientes</button>
+              <button class="seg-btn" type="button" data-order-filter="ready">Listas</button>
+              <button class="seg-btn" type="button" data-order-filter="delivered">Entregadas</button>
+              <button class="seg-btn" type="button" data-order-filter="all">Todas</button>
+            </div>
+            <div class="toolbar-spacer"></div>
+            <button class="btn btn--ghost" id="command-refresh-btn" type="button">
+              <svg class="icon icon--sm"><use href="#i-refresh"></use></svg> Actualizar
+            </button>
+            <button class="btn btn--command" id="send-command-view-btn" type="button">
+              <svg class="icon icon--sm"><use href="#i-command"></use></svg> Enviar comanda
+            </button>
+          </div>
+
+          <div class="command-layout">
+            <section class="panel command-board">
+              <header class="panel-head">
+                <div>
+                  <p class="eyebrow">Cocina / barra</p>
+                  <h2>Tablero de comandas</h2>
+                </div>
+                <span class="badge badge--lavender" id="command-count">0</span>
+              </header>
+              <div class="command-list" id="command-list" aria-live="polite"></div>
+            </section>
+
+            <aside class="command-side">
+              <section class="panel command-current">
+                <header class="panel-head">
+                  <h2>Ticket en curso</h2>
+                  <span class="badge" id="command-cart-count">0 ítems</span>
+                </header>
+                <div class="command-cart" id="command-cart"></div>
+                <p class="hint">Solo se envían a cocina los ítems que aún no tienen comanda. No se incluyen precios.</p>
+                <button class="btn btn--command btn--block" id="send-command-side-btn" type="button">
+                  <svg class="icon icon--sm"><use href="#i-command"></use></svg> Enviar a cocina
+                </button>
+              </section>
+
+              <section class="panel command-guide">
+                <p class="eyebrow">Flujo de cocina</p>
+                <ol class="command-steps">
+                  <li><span>1</span><div><strong>Enviar</strong><small>La comanda sale con número, hora, ítems y cantidades.</small></div></li>
+                  <li><span>2</span><div><strong>Marcar lista</strong><small>Cocina avisa cuando el pedido está listo.</small></div></li>
+                  <li><span>3</span><div><strong>Entregar</strong><small>El mesero confirma la entrega y la comanda pasa al historial.</small></div></li>
+                </ol>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <!-- RESUMEN -->
+        <section class="view" id="view-resumen" data-view="resumen" aria-label="Resumen">
+          <div class="stat-grid">
+            <article class="stat">
+              <p class="stat-label">Ventas de hoy</p>
+              <strong class="stat-value" id="dash-sales">$0</strong>
+              <p class="stat-foot" id="dash-sales-foot">0 ventas completadas</p>
+            </article>
+            <article class="stat">
+              <p class="stat-label">Tickets</p>
+              <strong class="stat-value" id="dash-tickets">0</strong>
+              <p class="stat-foot" id="dash-tickets-foot">Hoy</p>
+            </article>
+            <article class="stat">
+              <p class="stat-label">Ticket promedio</p>
+              <strong class="stat-value" id="dash-average">$0</strong>
+              <p class="stat-foot">Por venta completada</p>
+            </article>
+            <article class="stat stat--accent">
+              <p class="stat-label">Efectivo esperado en caja</p>
+              <strong class="stat-value" id="dash-cash">$0</strong>
+              <p class="stat-foot" id="dash-cash-foot">Caja cerrada</p>
+            </article>
+          </div>
+
+          <div class="panel-grid panel-grid--2">
+            <section class="panel">
+              <header class="panel-head">
+                <h2>Últimas ventas</h2>
+                <button class="btn btn--ghost btn--sm" type="button" data-go="ventas">Ver todas</button>
+              </header>
+              <div class="mini-list" id="recent-sales"></div>
+            </section>
+            <section class="panel">
+              <header class="panel-head">
+                <h2>Stock bajo</h2>
+                <span class="badge badge--warning" id="dash-low-count">0</span>
+              </header>
+              <div class="mini-list" id="dash-low-stock"></div>
+            </section>
+          </div>
+        </section>
+
+        <!-- CAJA -->
+        <section class="view" id="view-caja" data-view="caja" aria-label="Caja">
+          <div id="cash-view"></div>
+        </section>
+
+        <!-- INVENTARIO -->
+        <section class="view" id="view-inventario" data-view="inventario" aria-label="Inventario">
+          <div class="toolbar">
+            <label class="search search--compact" for="inv-search">
+              <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+              <input id="inv-search" type="search" placeholder="Buscar producto…" autocomplete="off">
+            </label>
+            <select class="select" id="inv-category" aria-label="Filtrar por categoría">
+              <option value="">Todas las categorías</option>
+            </select>
+            <select class="select" id="inv-status" aria-label="Filtrar por estado">
+              <option value="all">Todos los estados</option>
+              <option value="low">Stock bajo</option>
+              <option value="out">Agotados</option>
+              <option value="inactive">Desactivados</option>
+            </select>
+            <div class="toolbar-spacer"></div>
+            <button class="btn btn--ghost" id="add-category-btn" type="button">
+              <svg class="icon icon--sm"><use href="#i-plus"></use></svg> Categoría
+            </button>
+            <button class="btn btn--primary" id="add-product-btn" type="button">
+              <svg class="icon icon--sm"><use href="#i-plus"></use></svg> Nuevo producto
+            </button>
+          </div>
+
+          <section class="panel table-panel">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Código</th>
+                    <th>Producto</th>
+                    <th>Categoría</th>
+                    <th class="num">Precio</th>
+                    <th class="num">Costo</th>
+                    <th class="num">Margen</th>
+                    <th class="num">Stock</th>
+                    <th>Estado</th>
+                    <th class="actions-col">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="inventory-body"></tbody>
+              </table>
+            </div>
+            <footer class="table-foot" id="inventory-foot"></footer>
+          </section>
+        </section>
+
+        <!-- VENTAS -->
+        <section class="view" id="view-ventas" data-view="ventas" aria-label="Ventas">
+          <div class="toolbar">
+            <select class="select" id="sales-range" aria-label="Rango de fechas">
+              <option value="today">Hoy</option>
+              <option value="7">Últimos 7 días</option>
+              <option value="30" selected>Últimos 30 días</option>
+              <option value="all">Todo el historial</option>
+            </select>
+            <select class="select" id="sales-payment" aria-label="Método de pago">
+              <option value="">Todos los pagos</option>
+              <option value="efectivo">Efectivo</option>
+              <option value="tarjeta">Tarjeta</option>
+              <option value="transferencia">Transferencia</option>
+            </select>
+            <select class="select" id="sales-status" aria-label="Estado">
+              <option value="">Todos los estados</option>
+              <option value="completed">Completadas</option>
+              <option value="voided">Anuladas</option>
+            </select>
+            <label class="search search--compact" for="sales-search">
+              <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+              <input id="sales-search" type="search" placeholder="Buscar por número…" autocomplete="off">
+            </label>
+            <div class="toolbar-spacer"></div>
+            <button class="btn btn--ghost" id="export-sales-btn" type="button">
+              <svg class="icon icon--sm"><use href="#i-download"></use></svg> Exportar CSV
+            </button>
+          </div>
+
+          <section class="panel table-panel">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Venta</th>
+                    <th>Fecha</th>
+                    <th>Pago</th>
+                    <th class="num">Ítems</th>
+                    <th class="num">Total</th>
+                    <th>Estado</th>
+                    <th class="actions-col">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="sales-body"></tbody>
+              </table>
+            </div>
+            <footer class="table-foot table-foot--pager">
+              <span id="sales-count">0 ventas</span>
+              <div class="pager">
+                <button class="icon-btn" id="sales-prev" type="button" aria-label="Página anterior">
+                  <svg class="icon"><use href="#i-arrow-left"></use></svg>
+                </button>
+                <span id="sales-page-info">Página 1 de 1</span>
+                <button class="icon-btn" id="sales-next" type="button" aria-label="Página siguiente">
+                  <svg class="icon"><use href="#i-arrow-right"></use></svg>
+                </button>
+              </div>
+            </footer>
+          </section>
+        </section>
+
+        <!-- REPORTES -->
+        <section class="view" id="view-reportes" data-view="reportes" aria-label="Reportes">
+          <div class="toolbar">
+            <div class="segmented segmented--period" id="report-range" role="group" aria-label="Periodo del reporte">
+              <button class="seg-btn" type="button" data-days="1">Hoy</button>
+              <button class="seg-btn is-active" type="button" data-days="7">7 días</button>
+              <button class="seg-btn" type="button" data-days="30">30 días</button>
+            </div>
+            <div class="toolbar-spacer"></div>
+            <button class="btn btn--ghost" id="export-report-btn" type="button">
+              <svg class="icon icon--sm"><use href="#i-download"></use></svg> Exportar CSV
+            </button>
+          </div>
+
+          <div class="stat-grid">
+            <article class="stat">
+              <p class="stat-label">Ventas</p>
+              <strong class="stat-value" id="rep-sales">$0</strong>
+              <p class="stat-foot" id="rep-tickets">0 tickets</p>
+            </article>
+            <article class="stat">
+              <p class="stat-label">Ticket promedio</p>
+              <strong class="stat-value" id="rep-average">$0</strong>
+              <p class="stat-foot">Por venta</p>
+            </article>
+            <article class="stat">
+              <p class="stat-label">Ganancia bruta</p>
+              <strong class="stat-value" id="rep-profit">$0</strong>
+              <p class="stat-foot" id="rep-margin">0% de margen</p>
+            </article>
+            <article class="stat stat--accent">
+              <p class="stat-label">Impuestos</p>
+              <strong class="stat-value" id="rep-tax">$0</strong>
+              <p class="stat-foot" id="rep-discount">$0 en descuentos</p>
+            </article>
+          </div>
+
+          <div class="panel-grid panel-grid--2">
+            <section class="panel">
+              <header class="panel-head"><h2>Ventas por día</h2></header>
+              <div class="chart-box"><canvas id="chart-daily"></canvas></div>
+            </section>
+            <section class="panel">
+              <header class="panel-head"><h2>Métodos de pago</h2></header>
+              <div class="chart-box"><canvas id="chart-payments"></canvas></div>
+            </section>
+          </div>
+
+          <div class="panel-grid panel-grid--2">
+            <section class="panel">
+              <header class="panel-head"><h2>Productos más vendidos</h2></header>
+              <div class="rank-list" id="top-products"></div>
+            </section>
+            <section class="panel">
+              <header class="panel-head"><h2>Ventas por categoría</h2></header>
+              <div class="bar-list" id="category-report"></div>
+            </section>
+          </div>
+        </section>
+
+        <!-- IMPRESIÓN -->
+        <section class="view" id="view-impresion" data-view="impresion" aria-label="Impresión">
+          <div class="print-layout">
+            <div class="print-settings">
+              <section class="panel">
+                <header class="panel-head">
+                  <div>
+                    <p class="eyebrow">Sistema</p>
+                    <h2>Impresión de tickets y comandas</h2>
+                  </div>
+                  <span class="badge badge--success"><span class="status-dot" aria-hidden="true"></span> Impresión del sistema</span>
+                </header>
+
+                <div class="print-status">
+                  <span class="print-status-icon" aria-hidden="true"><svg class="icon"><use href="#i-print"></use></svg></span>
+                  <div>
+                    <strong>Diálogo de impresión de Electron</strong>
+                    <p>Al imprimir, el sistema abre su ventana de impresión. Allí eliges la impresora térmica, el tamaño de papel y las copias. Esta versión no envía ESC/POS directamente.</p>
+                  </div>
+                </div>
+
+                <div class="form-grid">
+                  <div class="field field--full">
+                    <label for="printer-name">Impresora predeterminada</label>
+                    <div class="inline-field">
+                      <select class="select" id="printer-name"></select>
+                      <button class="icon-btn" id="printer-refresh-btn" type="button" aria-label="Buscar impresoras" title="Buscar impresoras">
+                        <svg class="icon"><use href="#i-refresh"></use></svg>
+                      </button>
+                    </div>
+                    <p class="hint" id="printer-hint">Se usará el diálogo del sistema. La selección se guarda como preferencia.</p>
+                  </div>
+
+                  <div class="field">
+                    <label for="printer-type">Tipo de impresora</label>
+                    <select class="select" id="printer-type">
+                      <option value="both">Tickets y comandas</option>
+                      <option value="ticket">Solo tickets</option>
+                      <option value="command">Solo comandas</option>
+                    </select>
+                  </div>
+
+                  <div class="field">
+                    <label for="printer-paper">Ancho de papel</label>
+                    <select class="select" id="printer-paper">
+                      <option value="58">58 mm</option>
+                      <option value="80">80 mm</option>
+                    </select>
+                  </div>
+
+                  <div class="field">
+                    <label for="printer-copies">Copias</label>
+                    <select class="select" id="printer-copies">
+                      <option value="1">1 copia</option>
+                      <option value="2">2 copias</option>
+                      <option value="3">3 copias</option>
+                    </select>
+                  </div>
+
+                  <div class="field field--full switch-stack">
+                    <label class="switch-row" for="printer-auto-ticket">
+                      <span>
+                        <strong>Imprimir ticket automáticamente al cobrar</strong>
+                        <small>Abre el diálogo del sistema justo después de completar la venta.</small>
+                      </span>
+                      <span class="switch"><input id="printer-auto-ticket" type="checkbox" role="switch"><span class="switch-track" aria-hidden="true"></span></span>
+                    </label>
+                    <label class="switch-row" for="printer-auto-command">
+                      <span>
+                        <strong>Imprimir comanda al agregar productos</strong>
+                        <small>Cada ítem nuevo genera una comanda con las cantidades pendientes y abre el diálogo de impresión.</small>
+                      </span>
+                      <span class="switch"><input id="printer-auto-command" type="checkbox" role="switch"><span class="switch-track" aria-hidden="true"></span></span>
+                    </label>
+                  </div>
+
+                  <div class="field field--full">
+                    <label for="printer-header">Encabezado</label>
+                    <input class="input" id="printer-header" type="text" maxlength="80" placeholder="Pedidos con amor">
+                  </div>
+
+                  <div class="field field--full">
+                    <label for="printer-footer">Pie</label>
+                    <input class="input" id="printer-footer" type="text" maxlength="120" placeholder="¡Gracias por su compra!">
+                  </div>
+                </div>
+
+                <div class="print-test-row">
+                  <div class="field">
+                    <label for="print-test-kind">Trabajo de prueba</label>
+                    <select class="select" id="print-test-kind">
+                      <option value="ticket">Ticket de venta</option>
+                      <option value="command">Comanda de cocina</option>
+                    </select>
+                  </div>
+                  <button class="btn btn--primary" id="print-test-btn" type="button">
+                    <svg class="icon icon--sm"><use href="#i-print"></use></svg> Imprimir prueba
+                  </button>
+                </div>
+
+                <div class="panel-actions">
+                  <button class="btn btn--primary" id="save-printer-btn" type="button">Guardar impresión</button>
+                  <span class="hint" id="printer-save-hint">Los cambios se aplican al instante en la vista previa.</span>
+                </div>
+              </section>
+
+              <section class="panel">
+                <header class="panel-head"><h2>Conexión futura con impresoras térmicas</h2></header>
+                <p class="muted">La capa <strong>Printer</strong> ya tiene los métodos <code>listPrinters()</code>, <code>printTicket(invoice)</code>, <code>printCommand(order)</code> y <code>printTest()</code>. Hoy usan la hoja de impresión del sistema; mañana pueden hablar con un backend local ESC/POS sin reescribir la interfaz.</p>
+                <div class="extension-note">
+                  <span class="extension-dot" aria-hidden="true"></span>
+                  <div>
+                    <strong>Punto de extensión tolerante</strong>
+                    <p>Si <code>preload.js</code> llegara a exponer <code>window.desktop.print</code>, la capa lo usará automáticamente. Si no existe, todo sigue funcionando con <code>window.print()</code>.</p>
+                  </div>
+                </div>
+                <p class="hint" id="printer-bridge-status">Estado del puente nativo: no disponible. Se usará el diálogo del sistema.</p>
+              </section>
+            </div>
+
+            <aside class="print-preview-panel">
+              <section class="panel">
+                <header class="panel-head">
+                  <div>
+                    <p class="eyebrow">Vista previa</p>
+                    <h2>Papel</h2>
+                  </div>
+                  <span class="badge badge--mango" id="print-preview-size">80 mm</span>
+                </header>
+                <div class="paper-preview paper-preview--80" id="printer-preview"></div>
+                <p class="hint">La vista previa es una aproximación. El diálogo del sistema permite ajustar escala y márgenes.</p>
+              </section>
+
+              <section class="panel print-tip">
+                <p class="eyebrow">Recomendación</p>
+                <p>Para 58 mm usa tipografía de 9–10 px y evita textos largos. Para 80 mm puedes incluir el detalle completo del ticket y el encabezado de la empresa.</p>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <!-- AJUSTES -->
+        <section class="view" id="view-ajustes" data-view="ajustes" aria-label="Ajustes">
+          <div class="settings-grid">
+            <section class="panel">
+              <header class="panel-head"><h2>Datos de la empresa</h2></header>
+              <div class="form-grid">
+                <div class="field field--full">
+                  <label for="company-name">Nombre</label>
+                  <input class="input" id="company-name" type="text" autocomplete="organization">
+                </div>
+                <div class="field field--full">
+                  <label for="company-address">Dirección</label>
+                  <input class="input" id="company-address" type="text">
+                </div>
+                <div class="field">
+                  <label for="company-phone">Teléfono</label>
+                  <input class="input" id="company-phone" type="tel">
+                </div>
+                <div class="field">
+                  <label for="company-email">Correo</label>
+                  <input class="input" id="company-email" type="email">
+                </div>
+                <div class="field field--full">
+                  <label for="company-tax-id">NIT / Documento</label>
+                  <input class="input" id="company-tax-id" type="text" placeholder="Opcional">
+                </div>
+              </div>
+              <div class="panel-actions">
+                <button class="btn btn--primary" id="save-company-btn" type="button">Guardar empresa</button>
+              </div>
+            </section>
+
+            <section class="panel">
+              <header class="panel-head"><h2>Ventas e inventario</h2></header>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="tax-rate">IVA (%)</label>
+                  <input class="input" id="tax-rate" type="number" min="0" max="100" step="0.1" inputmode="decimal">
+                </div>
+                <div class="field">
+                  <label for="stock-minimum">Stock mínimo de alerta</label>
+                  <input class="input" id="stock-minimum" type="number" min="0" step="1" inputmode="numeric">
+                </div>
+                <div class="field field--full">
+                  <label class="check">
+                    <input id="iva-included" type="checkbox">
+                    <span>El precio de venta ya incluye IVA</span>
+                  </label>
+                  <p class="hint">Si está activo, el IVA se descuenta del precio y no se suma al total.</p>
+                </div>
+                <div class="field field--full">
+                  <label for="ticket-footer">Mensaje del ticket</label>
+                  <input class="input" id="ticket-footer" type="text" maxlength="120" placeholder="¡Gracias por su compra!">
+                </div>
+              </div>
+              <div class="panel-actions">
+                <button class="btn btn--primary" id="save-settings-btn" type="button">Guardar configuración</button>
+              </div>
+            </section>
+
+            <section class="panel">
+              <header class="panel-head"><h2>Respaldo de datos</h2></header>
+              <p class="muted">Exporta un archivo JSON con productos, ventas, caja y movimientos. Guárdalo fuera del computador.</p>
+              <p class="muted">Último respaldo: <strong id="last-backup">Nunca</strong></p>
+              <div class="panel-actions panel-actions--wrap">
+                <button class="btn btn--primary" id="export-data-btn" type="button">
+                  <svg class="icon icon--sm"><use href="#i-download"></use></svg> Exportar respaldo
+                </button>
+                <button class="btn btn--ghost" id="import-data-btn" type="button">
+                  <svg class="icon icon--sm"><use href="#i-upload"></use></svg> Importar respaldo
+                </button>
+                <input id="import-file" type="file" accept=".json,application/json" hidden>
+              </div>
+              <hr class="rule">
+              <button class="btn btn--danger-ghost" id="reset-data-btn" type="button">
+                <svg class="icon icon--sm"><use href="#i-trash"></use></svg> Borrar todo y empezar de cero
+              </button>
+            </section>
+
+            <section class="panel">
+              <header class="panel-head"><h2>Acerca de</h2></header>
+              <div class="about-list">
+                <div><span>Versión</span><strong>2.0.0</strong></div>
+                <div><span>Base de datos</span><strong>IndexedDB local</strong></div>
+                <div><span>Funcionamiento</span><strong>100% sin internet</strong></div>
+                <div><span>Atajos</span><button class="link-btn" id="shortcuts-btn" type="button">Ver atajos</button></div>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ============================= MODALES ============================= -->
+  <div class="modal" id="modal-product" role="dialog" aria-modal="true" aria-labelledby="modal-product-title" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card modal-card--wide">
+      <header class="modal-head">
+        <div><p class="eyebrow">Inventario</p><h2 id="modal-product-title">Nuevo producto</h2></div>
+        <button class="icon-btn" type="button" data-close aria-label="Cerrar"><svg class="icon"><use href="#i-x"></use></svg></button>
+      </header>
+      <div class="modal-body">
+        <form id="product-form" novalidate>
+          <input id="product-id" type="hidden">
+          <div class="form-grid">
+            <div class="field">
+              <label for="product-code">Código</label>
+              <input class="input" id="product-code" type="text" required autocomplete="off" placeholder="PAL001">
+            </div>
+            <div class="field">
+              <label for="product-category">Categoría</label>
+              <select class="select" id="product-category" required></select>
+            </div>
+            <div class="field field--full">
+              <label for="product-name">Nombre</label>
+              <input class="input" id="product-name" type="text" required autocomplete="off" placeholder="Ej. Paleta de fresa">
+            </div>
+            <div class="field">
+              <label for="product-price">Precio de venta</label>
+              <input class="input" id="product-price" type="number" min="0" step="50" inputmode="numeric" required>
+            </div>
+            <div class="field">
+              <label for="product-cost">Costo</label>
+              <input class="input" id="product-cost" type="number" min="0" step="50" inputmode="numeric">
+            </div>
+            <div class="field" id="product-stock-field">
+              <label for="product-stock">Stock inicial</label>
+              <input class="input" id="product-stock" type="number" min="0" step="1" inputmode="numeric" value="0">
+            </div>
+            <div class="field">
+              <label for="product-min-stock">Stock mínimo propio</label>
+              <input class="input" id="product-min-stock" type="number" min="0" step="1" inputmode="numeric" placeholder="Usar el global">
+            </div>
+            <div class="field field--full">
+              <label for="product-description">Descripción <span class="label-optional">opcional</span></label>
+              <input class="input" id="product-description" type="text" maxlength="120">
+            </div>
+            <div class="field field--full">
+              <label class="check">
+                <input id="product-active" type="checkbox" checked>
+                <span>Producto activo para vender</span>
+              </label>
+              <p class="hint" id="product-stock-hint">El stock inicial genera un movimiento de inventario.</p>
+            </div>
+          </div>
+          <div class="margin-preview" id="product-margin">Margen: —</div>
+        </form>
+      </div>
+      <footer class="modal-foot">
+        <button class="btn btn--ghost" type="button" data-close>Cancelar</button>
+        <button class="btn btn--primary" id="save-product-btn" type="button">Guardar producto</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-stock" role="dialog" aria-modal="true" aria-labelledby="modal-stock-title" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card">
+      <header class="modal-head">
+        <div><p class="eyebrow">Inventario</p><h2 id="modal-stock-title">Ajustar stock</h2></div>
+        <button class="icon-btn" type="button" data-close aria-label="Cerrar"><svg class="icon"><use href="#i-x"></use></svg></button>
+      </header>
+      <div class="modal-body">
+        <input id="stock-product-id" type="hidden">
+        <div class="stock-product">
+          <strong id="stock-product-name">Producto</strong>
+          <span>Stock actual: <b id="stock-current">0</b></span>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="stock-mode">Tipo de movimiento</label>
+            <select class="select" id="stock-mode">
+              <option value="in">Entrada</option>
+              <option value="out">Salida</option>
+              <option value="set">Fijar stock exacto</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="stock-qty">Cantidad</label>
+            <input class="input" id="stock-qty" type="number" min="0" step="1" inputmode="numeric" value="0">
+          </div>
+          <div class="field field--full">
+            <label for="stock-reason">Motivo <span class="label-optional">opcional</span></label>
+            <input class="input" id="stock-reason" type="text" maxlength="80" placeholder="Compra, daño, conteo físico…">
+          </div>
+        </div>
+        <p class="hint" id="stock-preview">Stock resultante: 0</p>
+      </div>
+      <footer class="modal-foot">
+        <button class="btn btn--ghost" type="button" data-close>Cancelar</button>
+        <button class="btn btn--primary" id="save-stock-btn" type="button">Guardar ajuste</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-category" role="dialog" aria-modal="true" aria-labelledby="modal-category-title" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card modal-card--sm">
+      <header class="modal-head">
+        <div><p class="eyebrow">Inventario</p><h2 id="modal-category-title">Nueva categoría</h2></div>
+        <button class="icon-btn" type="button" data-close aria-label="Cerrar"><svg class="icon"><use href="#i-x"></use></svg></button>
+      </header>
+      <div class="modal-body">
+        <div class="field">
+          <label for="category-name">Nombre</label>
+          <input class="input" id="category-name" type="text" maxlength="40" placeholder="Ej. Conos">
+        </div>
+      </div>
+      <footer class="modal-foot">
+        <button class="btn btn--ghost" type="button" data-close>Cancelar</button>
+        <button class="btn btn--primary" id="save-category-btn" type="button">Crear categoría</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-discount" role="dialog" aria-modal="true" aria-labelledby="modal-discount-title" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card modal-card--sm">
+      <header class="modal-head">
+        <div><p class="eyebrow">Ticket</p><h2 id="modal-discount-title">Aplicar descuento</h2></div>
+        <button class="icon-btn" type="button" data-close aria-label="Cerrar"><svg class="icon"><use href="#i-x"></use></svg></button>
+      </header>
+      <div class="modal-body">
+        <div class="field">
+          <label for="discount-amount">Descuento en pesos</label>
+          <input class="input" id="discount-amount" type="number" min="0" step="100" inputmode="numeric" value="0">
+        </div>
+        <div class="discount-quick" id="discount-quick">
+          <button class="chip-btn" type="button" data-percent="5">5%</button>
+          <button class="chip-btn" type="button" data-percent="10">10%</button>
+          <button class="chip-btn" type="button" data-percent="15">15%</button>
+          <button class="chip-btn" type="button" data-percent="0">Quitar</button>
+        </div>
+        <p class="hint" id="discount-hint">Subtotal del ticket: $0</p>
+      </div>
+      <footer class="modal-foot">
+        <button class="btn btn--ghost" type="button" data-close>Cancelar</button>
+        <button class="btn btn--primary" id="save-discount-btn" type="button">Aplicar</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-cash-open" role="dialog" aria-modal="true" aria-labelledby="modal-cash-open-title" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card modal-card--sm">
+      <header class="modal-head">
+        <div><p class="eyebrow">Caja</p><h2 id="modal-cash-open-title">Abrir caja</h2></div>
+        <button class="icon-btn" type="button" data-close aria-label="Cerrar"><svg class="icon"><use href="#i-x"></use></svg></button>
+      </header>
+      <div class="modal-body">
+        <div class="field">
+          <label for="opening-amount">Base inicial en efectivo</label>
+          <input class="input" id="opening-amount" type="number" min="0" step="1000" inputmode="numeric" value="0">
+          <p class="hint">Cuenta el efectivo con el que empieza el turno.</p>
+        </div>
+        <div class="field">
+          <label for="opening-note">Nota <span class="label-optional">opcional</span></label>
+          <input class="input" id="opening-note" type="text" maxlength="80" placeholder="Turno mañana, encargado…">
+        </div>
+      </div>
+      <footer class="modal-foot">
+        <button class="btn btn--ghost" type="button" data-close>Cancelar</button>
+        <button class="btn btn--primary" id="confirm-open-cash" type="button">Abrir caja</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-cash-close" role="dialog" aria-modal="true" aria-labelledby="modal-cash-close-title" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card">
+      <header class="modal-head">
+        <div><p class="eyebrow">Caja</p><h2 id="modal-cash-close-title">Cerrar caja</h2></div>
+        <button class="icon-btn" type="button" data-close aria-label="Cerrar"><svg class="icon"><use href="#i-x"></use></svg></button>
+      </header>
+      <div class="modal-body">
+        <div class="close-summary" id="close-summary"></div>
+        <div class="form-grid">
+          <div class="field field--full">
+            <label for="closing-amount">Efectivo contado en caja</label>
+            <input class="input" id="closing-amount" type="number" min="0" step="100" inputmode="numeric" value="0">
+          </div>
+          <div class="field field--full">
+            <label for="closing-note">Nota de cierre <span class="label-optional">opcional</span></label>
+            <input class="input" id="closing-note" type="text" maxlength="120" placeholder="Novedades del turno…">
+          </div>
+        </div>
+        <div class="difference-row" id="close-difference">Diferencia: $0</div>
+        <p class="hint">La diferencia se guarda en el historial de caja para auditoría.</p>
+      </div>
+      <footer class="modal-foot">
+        <button class="btn btn--ghost" type="button" data-close>Cancelar</button>
+        <button class="btn btn--danger" id="confirm-close-cash" type="button">Cerrar caja</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-cash-move" role="dialog" aria-modal="true" aria-labelledby="modal-cash-move-title" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card modal-card--sm">
+      <header class="modal-head">
+        <div><p class="eyebrow">Caja</p><h2 id="modal-cash-move-title">Movimiento de caja</h2></div>
+        <button class="icon-btn" type="button" data-close aria-label="Cerrar"><svg class="icon"><use href="#i-x"></use></svg></button>
+      </header>
+      <div class="modal-body">
+        <input id="cash-move-type" type="hidden" value="in">
+        <div class="field">
+          <label for="cash-move-amount">Monto</label>
+          <input class="input" id="cash-move-amount" type="number" min="0" step="500" inputmode="numeric" value="0">
+        </div>
+        <div class="field">
+          <label for="cash-move-note">Concepto <span class="label-optional">opcional</span></label>
+          <input class="input" id="cash-move-note" type="text" maxlength="80" placeholder="Cambio de billetes, domicilio…">
+        </div>
+      </div>
+      <footer class="modal-foot">
+        <button class="btn btn--ghost" type="button" data-close>Cancelar</button>
+        <button class="btn btn--primary" id="save-cash-move" type="button">Guardar movimiento</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-invoice" role="dialog" aria-modal="true" aria-labelledby="modal-invoice-title" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card">
+      <header class="modal-head">
+        <div><p class="eyebrow">Venta</p><h2 id="modal-invoice-title">Ticket</h2></div>
+        <button class="icon-btn" type="button" data-close aria-label="Cerrar"><svg class="icon"><use href="#i-x"></use></svg></button>
+      </header>
+      <div class="modal-body">
+        <div id="invoice-content" class="receipt-preview"></div>
+      </div>
+      <footer class="modal-foot modal-foot--split">
+        <button class="btn btn--danger-ghost" id="void-invoice-btn" type="button">Anular venta</button>
+        <div class="modal-foot-actions">
+          <button class="btn btn--ghost" type="button" data-close>Cerrar</button>
+          <button class="btn btn--primary" id="print-invoice-btn" type="button">
+            <svg class="icon icon--sm"><use href="#i-print"></use></svg> Imprimir
+          </button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-sale-done" role="dialog" aria-modal="true" aria-labelledby="modal-sale-done-title" hidden>
+    <div class="modal-backdrop"></div>
+    <div class="modal-card modal-card--receipt">
+      <div class="modal-body sale-done">
+        <div class="sale-done-icon" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></div>
+        <p class="eyebrow">Venta completada</p>
+        <h2 id="modal-sale-done-title">Cobro exitoso</h2>
+        <p class="sale-done-total" id="sale-done-total">$0</p>
+        <div class="sale-done-meta">
+          <span id="sale-done-method">Efectivo</span>
+          <span id="sale-done-number">Venta #1</span>
+        </div>
+        <div class="sale-done-change" id="sale-done-change">
+          <span>Cambio</span>
+          <strong id="sale-done-change-value">$0</strong>
+        </div>
+      </div>
+      <footer class="modal-foot modal-foot--center">
+        <button class="btn btn--ghost" id="print-last-btn" type="button">
+          <svg class="icon icon--sm"><use href="#i-print"></use></svg> Imprimir
+        </button>
+        <button class="btn btn--primary" id="new-sale-btn" type="button">Nueva venta</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-void" role="dialog" aria-modal="true" aria-labelledby="modal-void-title" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card modal-card--sm">
+      <header class="modal-head">
+        <div><p class="eyebrow">Ventas</p><h2 id="modal-void-title">Anular venta <span id="void-invoice-number"></span></h2></div>
+        <button class="icon-btn" type="button" data-close aria-label="Cerrar"><svg class="icon"><use href="#i-x"></use></svg></button>
+      </header>
+      <div class="modal-body">
+        <p class="muted">El stock de los productos se devuelve al inventario. La venta queda registrada como anulada.</p>
+        <div class="field">
+          <label for="void-reason">Motivo</label>
+          <input class="input" id="void-reason" type="text" maxlength="100" placeholder="Error de cobro, devolución…">
+        </div>
+      </div>
+      <footer class="modal-foot">
+        <button class="btn btn--ghost" type="button" data-close>Cancelar</button>
+        <button class="btn btn--danger" id="confirm-void-btn" type="button">Anular venta</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-confirm" role="dialog" aria-modal="true" aria-labelledby="confirm-title" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card modal-card--sm">
+      <header class="modal-head">
+        <div><p class="eyebrow" id="confirm-eyebrow">Confirmar</p><h2 id="confirm-title">¿Continuar?</h2></div>
+        <button class="icon-btn" type="button" data-close aria-label="Cerrar"><svg class="icon"><use href="#i-x"></use></svg></button>
+      </header>
+      <div class="modal-body">
+        <p class="muted" id="confirm-message">Esta acción no se puede deshacer.</p>
+      </div>
+      <footer class="modal-foot">
+        <button class="btn btn--ghost" id="confirm-cancel" type="button" data-close>Cancelar</button>
+        <button class="btn btn--danger" id="confirm-ok" type="button">Confirmar</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-command" role="dialog" aria-modal="true" aria-labelledby="modal-command-title" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card modal-card--command">
+      <header class="modal-head">
+        <div><p class="eyebrow">Cocina / barra</p><h2 id="modal-command-title">Comanda <span id="command-modal-number"></span></h2></div>
+        <button class="icon-btn" type="button" data-close aria-label="Cerrar"><svg class="icon"><use href="#i-x"></use></svg></button>
+      </header>
+      <div class="modal-body">
+        <div id="command-modal-content" class="command-preview"></div>
+        <p class="hint command-preview-hint">La comanda no incluye precios. Su estado se puede cambiar desde el tablero de comandas.</p>
+      </div>
+      <footer class="modal-foot modal-foot--split">
+        <button class="btn btn--ghost" type="button" data-close>Listo</button>
+        <div class="modal-foot-actions">
+          <button class="btn btn--command" id="print-command-btn" type="button">
+            <svg class="icon icon--sm"><use href="#i-print"></use></svg> Imprimir comanda
+          </button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-shortcuts" role="dialog" aria-modal="true" aria-labelledby="modal-shortcuts-title" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card modal-card--sm">
+      <header class="modal-head">
+        <div><p class="eyebrow">Ayuda</p><h2 id="modal-shortcuts-title">Atajos de teclado</h2></div>
+        <button class="icon-btn" type="button" data-close aria-label="Cerrar"><svg class="icon"><use href="#i-x"></use></svg></button>
+      </header>
+      <div class="modal-body">
+        <div class="shortcut-list">
+          <div><span>Buscar producto</span><kbd class="kbd">F2</kbd></div>
+          <div><span>Vaciar ticket</span><kbd class="kbd">F4</kbd></div>
+          <div><span>Enviar comanda a cocina</span><kbd class="kbd">F8</kbd></div>
+          <div><span>Enfocar efectivo recibido</span><kbd class="kbd">F9</kbd></div>
+          <div><span>Cobrar venta</span><kbd class="kbd">F12</kbd></div>
+          <div><span>Cerrar modal o limpiar búsqueda</span><kbd class="kbd">Esc</kbd></div>
+          <div><span>Mostrar esta ayuda</span><kbd class="kbd">?</kbd></div>
+        </div>
+      </div>
+      <footer class="modal-foot">
+        <button class="btn btn--primary" type="button" data-close>Entendido</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" role="status" aria-live="polite" aria-atomic="false"></div>
+  <div id="print-area" class="print-area" aria-hidden="true"></div>
+
+  <script src="vendor/dexie.min.js"></script>
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/printer.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
